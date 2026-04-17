@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards App</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" defer src="app.js"></script>
+</head>
+<body>
+    <div class="app-shell">
+        <header class="app-header">
+            <h1>Flashcards</h1>
+            <p>Study smarter with quick review cards.</p>
+        </header>
+
+        <aside class="app-sidebar">
+            <div class="sidebar-top">
+                <div>
+                    <h2>Decks</h2>
+                    <p class="sidebar-copy">Create, rename, and delete study decks.</p>
+                </div>
+                <button id="add-deck" class="btn btn-primary" type="button">New deck</button>
+            </div>
+
+            <ul class="deck-list" aria-label="Deck list"></ul>
+
+            <div class="deck-actions">
+                <button id="edit-deck" class="btn btn-secondary" type="button" disabled>Edit deck</button>
+                <button id="delete-deck" class="btn btn-tertiary" type="button" disabled>Delete deck</button>
+            </div>
+        </aside>
+
+        <main class="app-main">
+            <section class="card-area" aria-live="polite"></section>
+        </main>
+
+        <footer class="app-footer">
+            <p>Flashcards app • Practice daily • Built for learning</p>
+        </footer>
+    </div>
+
+    <div class="modal-backdrop hidden" id="deck-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal" role="document">
+            <header class="modal-header">
+                <div>
+                    <h2 id="modal-title">New deck</h2>
+                    <p class="modal-copy">Give your deck a memorable name.</p>
+                </div>
+                <button class="modal-close btn-icon" type="button" aria-label="Close dialog">×</button>
+            </header>
+
+            <form id="deck-form">
+                <label for="deck-name">Deck name</label>
+                <input id="deck-name" name="name" type="text" required maxlength="40" autocomplete="off" />
+
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" type="button" data-action="cancel">Cancel</button>
+                    <button class="btn btn-primary" type="submit">Save deck</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
